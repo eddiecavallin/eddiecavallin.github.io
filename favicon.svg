@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#076c7c"/>
-  <path fill="#fff" d="M4 8h10v3.3H7.6v3h5.6v3.2H7.6v3.2H14V24H4z"/>
-  <path fill="none" stroke="#fff" stroke-width="3.5" d="M27.5 11.8C26.5 10.2 25.3 9.5 23.4 9.5c-3.5 0-5.6 2.7-5.6 6.5s2.1 6.5 5.6 6.5c1.9 0 3.1-.7 4.2-2.4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0a3447"/>
+  <g transform="translate(32 32) rotate(23) scale(0.94) translate(-32 -32)">
+    <path d="M31 10C43 3 52 8 50 21" fill="none" stroke="#f0fffd" stroke-width="4.3" stroke-linecap="round"/>
+    <path fill="#ffab58" d="M46 17C48 22 48 31 44 37L39 34L38 54L55 44L51 41C55 35 57 23 55 17Z"/>
+    <path fill="#128d9b" d="M9 16Q9 12 17 10L32 6L35 13L17 19Q9 22 9 16ZM9 32Q9 28 17 26L29 23Q35 21 35 19V26Q35 30 27 32L17 35Q9 38 9 32ZM9 48Q9 44 17 42L29 39Q35 37 35 35V42Q35 46 27 48L17 51Q9 54 9 48Z"/>
+    <path fill="#66f1e4" d="M9 15C9 20 35 14 35 22V28C35 23 9 29 9 22ZM9 31C9 36 35 30 35 38V44C35 39 9 45 9 38ZM9 47C10 52 22 47 31 52L28 59C20 55 9 60 9 54Z"/>
+  </g>
 </svg>
