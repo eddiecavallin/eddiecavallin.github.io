@@ -12,9 +12,9 @@ Press **⌘S** to save. Double-click `index.html` in Finder to preview the site,
 
 ### Which file to edit
 
-- `index.html` contains the biography and illustrated research summaries.
+- `index.html` contains the biography, illustrated research summaries, and awards and honors.
 - `publications.html` groups articles, preprints, and the senior thesis separately.
-- `research.html` lists the projects and forwards bookmarks from the former single-page layout.
+- `research.html` forwards old bookmarks to the homepage research section or the corresponding project page. It also provides a project list for visitors without JavaScript.
 - `rhinonet.html`, `dreamfold.html`, and `voxpocket.html` are standalone project pages. The homepage and publication titles link to them directly. Each page loads only its own figures.
 - `about.html` contains the Personal page, including the featured records in display order. `shelf.js` refreshes their details from Discogs.
 - `cv.html` displays the CV inside the site and offers links to open or download the original PDF. To update your CV, replace `Eddie-Cavallin-CV.pdf` in this folder, keeping the filename unchanged.
