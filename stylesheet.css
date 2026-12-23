@@ -378,9 +378,8 @@ a:focus-visible, button:focus-visible, .greedy-nav button:focus-visible, input[t
   color: var(--text-muted);
 }
 .page__content .project p { margin: 0 0 .42em; font-size: .94rem; }
-.resources, .project-nav { font-size: .89rem; color: var(--text-muted); }
-.resources a, .project-nav a { white-space: nowrap; }
-.project-nav { line-height: 2; }
+.resources { font-size: .89rem; color: var(--text-muted); }
+.resources a { white-space: nowrap; }
 .page__content .publication h3 { font-size: 1.09em; line-height: 1.35; margin: .75em 0 .55em; }
 .page__content .publication p { margin: .25em 0; font-size: .96rem; }
 .publication .note { color: var(--text-muted); font-size: .88em; }
@@ -393,11 +392,7 @@ a:focus-visible, button:focus-visible, .greedy-nav button:focus-visible, input[t
 .project-copy:hover h3 a { text-decoration: underline; }
 .project-copy h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 4px; }
 .project-copy h3 a:focus-visible { outline: none; }
-.project-nav { margin: 0 0 .75rem; }
-.project-nav a { text-decoration: none; }
-.project-nav a:hover { text-decoration: underline; }
-.project-nav a span { margin-right: .18em; }
-.project-nav + .page__title { line-height: 1.15; margin-bottom: .5em; }
+.page__title.project-title { line-height: 1.15; margin-bottom: .5em; }
 .page__content .paper-title {
   margin: 0 0 .75rem;
   font-size: 1.08em;
