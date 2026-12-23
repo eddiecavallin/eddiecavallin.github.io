@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RhinoNet | Eddie Cavallin</title>
+    <meta name="author" content="Eddie Cavallin" />
+    <meta name="description" content="RhinoNet learns to represent and generate high-dimensional point clouds using simplicial wavelets, latent flow matching, and geodesic interpolation." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="site.js"></script>
+    <link rel="stylesheet" href="assets/academicpages/main.css" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <script src="cultures.js" defer></script>
+    <script src="phenoscape.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+          <nav class="greedy-nav" id="site-nav" aria-label="Main">
+            <div class="masthead__menu-item masthead__menu-item--lg"><a href="index.html">Eddie Cavallin</a></div>
+            <ul class="visible-links" id="sections">
+                <li class="masthead__menu-item"><a href="publications.html">Publications</a></li>
+                <li class="masthead__menu-item"><a href="research.html" aria-current="location">Research</a></li>
+                <li class="masthead__menu-item"><a href="about.html">Personal</a></li>
+                <li class="masthead__menu-item"><a href="cv.html">CV</a></li>
+            </ul>
+            <div id="theme-toggle" role="group" aria-label="Color theme">
+              <button type="button" data-mode="light" aria-label="Light mode" title="Light mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              </button>
+              <button type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.4 14.4A9 9 0 0 1 9.6 3.6a8.8 8.8 0 1 0 10.8 10.8Z" />
+                </svg>
+              </button>
+            </div>
+            <button class="greedy-nav__toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+              <img class="icon bars" src="assets/icons/bars.svg" width="20" height="20" alt="" />
+              <img class="icon close-menu" src="assets/icons/xmark.svg" width="20" height="20" alt="" />
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <div id="main">
+      <aside class="sidebar sticky" aria-label="Profile">
+        <div class="profile">
+          <div class="author__avatar">
+            <a href="portrait.jpg"><img src="portrait.jpg" width="175" height="175" alt="Eddie Cavallin in Paris" fetchpriority="high" /></a>
+          </div>
+          <div class="author__content">
+            <h2 class="author__name">Eddie Cavallin</h2>
+            <p class="author__bio">Postbaccalaureate researcher<br /><span class="department">Department of Computer Science</span><span class="college">Yale University</span></p>
+          </div>
+          <div class="author__urls-wrapper">
+            <button type="button" aria-controls="contacts" aria-expanded="false">Contact</button>
+            <ul class="author__urls social-icons" id="contacts">
+              <li><img class="icon" src="assets/icons/building-columns.svg" alt="" />Yale University</li>
+              <li><a href="mailto:eddie.cavallin@yale.edu"><img class="icon" src="assets/icons/envelope.svg" alt="" />Email</a></li>
+              <li><a href="https://github.com/ecav22"><img class="icon" src="assets/icons/github.svg" alt="" />GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/eddiecavallin"><img class="icon" src="assets/icons/linkedin.svg" alt="" />LinkedIn</a></li>
+              <li><a href="cv.html"><img class="icon" src="assets/icons/file-pdf.svg" alt="" />CV</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main class="page" id="content" tabindex="-1">
+        <div class="page__inner-wrap">
+          <nav class="project-nav" aria-label="Research navigation">
+            <a href="research.html"><span aria-hidden="true">←</span> All research</a>
+          </nav>
+          <h1 class="page__title" id="rhino">RhinoNet</h1>
+          <div class="page__content">
+            <p class="paper-title">Unsupervised Learning for Phenoscaping and Generation of High Dimensional Point Clouds</p>
+            <article class="study" aria-labelledby="rhino">
+              <p class="citation">
+                Siddharth Viswanath*, Hiren Madhu*,
+                <strong>Eddie Cavallin*</strong>, Benjamin Jones, Alistair Wilkinson, Christopher Tape, Michael Perlmutter, Rex Ying,
+                Ian Adelstein, Smita Krishnaswamy
+                <br />
+                <em>arXiv</em>, 2026 &nbsp; (* equal contribution)
+                <br />
+                <a href="https://arxiv.org/abs/2610.23898">arXiv</a>
+                /
+                <a href="https://arxiv.org/pdf/2610.23898">PDF</a>
+                /
+                <a href="#rhino-architecture">architecture</a>
+                /
+                <a href="#rhino-demo">interactive figure</a>
+              </p>
+              <p>
+                In Smita Krishnaswamy’s lab, I co-developed RhinoNet to compare entire datasets
+                and generate new ones. We treat each dataset as a high-dimensional point cloud,
+                with one point per observation. The datasets can differ in size as long as they
+                share the same features.
+              </p>
+              <p>
+                RhinoNet uses simplicial wavelets to capture the geometry of each cloud at multiple
+                scales. An autoencoder compresses these features into one vector per cloud. We train
+                it so that distances between vectors approximate the optimal transport distances
+                between the original clouds. We tested how well the model preserves neighborhoods
+                using 1,000 point clouds arranged on a Swiss roll in ten dimensions.
+              </p>
+              <figure id="rhino-architecture">
+                <a href="rhinonet-architecture.svg" title="Open the full-size RhinoNet architecture">
+                  <img src="rhinonet-architecture.svg" width="1340" height="404"
+                       alt="RhinoNet architecture. The encoder embeds each point cloud using simplicial wavelets and a multilayer perceptron. The decoder reconstructs wavelet features, and a separate generator reconstructs the point cloud." />
+                </a>
+              </figure>
+              <p>
+                RhinoNet can generate point clouds in two ways. With <em>latent flow matching</em>,
+                we start from random noise and generate a point cloud for a chosen condition.
+                With <em>geodesic interpolation</em>, we follow a path between two clouds in the
+                learned space and generate intermediate clouds along that path.
+              </p>
+              <p>
+                In <a href="https://arxiv.org/pdf/2610.23898v2#page=18">Appendix C</a>, we discuss
+                potential applications in ecology, neuroimaging, and finance. For example, ecologists
+                could use surveys from two seasons to estimate the mix of organisms at a site
+                between visits.
+              </p>
+              <p>
+                I first studied geometric machine learning in Smita Krishnaswamy’s course
+                <em>Geometric and Topological Methods in Machine Learning</em>. As co-first author
+                of the paper, I helped develop the theory behind the wavelet scattering method,
+                designed the autoencoder, and ran all the experiments.
+              </p>
+              <h2>From point clouds to cell populations</h2>
+              <p>
+                We evaluated point cloud generation on organoid cultures and tissue samples.
+                In one study, we represented each colorectal cancer organoid culture as a point
+                cloud. Each cell contributed one point, with one coordinate for each
+                of 44 protein markers.
+              </p>
+              <p>
+                Each dot on the map below represents an entire culture. We call this map a
+                <em>phenoscape</em>. The animation follows a path from a control culture (DMSO)
+                to a culture treated with 5‑FU, both from patient 21. We included both endpoints
+                in decoder training and held out the three intermediate cultures. At each stop,
+                compare the measured cells with those RhinoNet generated.
+              </p>
+              <figure id="rhino-demo" class="experiment lab-figure" aria-label="RhinoNet organoid cultures" hidden>
+                <div class="lab-top">
+                  <strong>Patient 21 · Organoids</strong>
+                  <div id="rh-markers" class="tabs" role="group" aria-label="Color cells by protein marker">
+                    <button aria-pressed="true">cCaspase-3</button>
+                    <button aria-pressed="false">cPARP</button>
+                    <button aria-pressed="false">pRB</button>
+                  </div>
+                </div>
+                <div class="rh-panels">
+                  <div class="rh-map">
+                    <div class="rh-title">Culture map</div>
+                    <canvas id="rh-map" width="620" height="510" role="img" aria-label="PHATE map of 1,678 cultures, with five cultures on the selected path"></canvas>
+                    <button id="rh-focus" type="button">Show full map</button>
+                  </div>
+                  <div class="rh-clouds">
+                    <div>
+                      <div class="rh-title">Measured cells</div>
+                      <canvas id="rh-real" width="620" height="510" role="img" aria-label="Cells measured in the selected culture"></canvas>
+                    </div>
+                    <div>
+                      <div class="rh-title">Generated cells</div>
+                      <canvas id="rh-sim" width="620" height="510" role="img" aria-label="RhinoNet reconstruction"></canvas>
+                    </div>
+                    <div class="rh-legend">Low <i></i> High <span id="rh-label">cCaspase-3</span></div>
+                  </div>
+                </div>
+                <div class="line rh-progress">
+                  <span id="rh-status" aria-live="polite"></span>
+                  <button id="rh-play" class="play-button" type="button" aria-controls="rh-map rh-real rh-sim">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path class="play-icon" d="M5 4.3a1.4 1.4 0 0 1 2.1-1.2l14 7.7a1.4 1.4 0 0 1 0 2.4l-14 7.7A1.4 1.4 0 0 1 5 19.7Z" />
+                      <path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+                    </svg>
+                    <span>Play</span>
+                  </button>
+                </div>
+                <input id="rh-slider" type="range" min="0" max="4" step="0.01" value="2" aria-label="Position on the culture path" />
+                <div id="rh-stops" role="group" aria-label="Choose a culture">
+                  <button>DMSO</button><button>LGK-974</button><button>SN-38 A</button><button>SN-38 C</button><button>5-FU</button>
+                </div>
+                <figcaption>
+                  <p id="rh-marker-note"></p>
+                  The orange dot follows five cultures on a map of 1,678. SN‑38 A and C are replicates.
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="page__footer">
+      <footer>
+        <div class="page__footer-copyright">
+          © 2026 Eddie Cavallin. Adapted from
+          <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a>,
+          a fork of <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a>.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

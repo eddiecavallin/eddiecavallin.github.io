@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Research | Eddie Cavallin</title>
+    <meta name="author" content="Eddie Cavallin" />
+    <meta name="description" content="My work on point cloud generation, protein dynamics, and binding pockets, with interactive figures for RhinoNet, DreamFold, and VoxPocket." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="site.js"></script>
+    <link rel="stylesheet" href="assets/academicpages/main.css" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <script>
+      // Keep shared links to the former single research page working.
+      const oldSections = [
+        ["rhinonet.html", "rhino rhino-architecture rhino-demo rh-markers rh-map rh-focus rh-real rh-sim rh-label rh-status rh-play rh-slider rh-stops rh-marker-note"],
+        ["rhinonet.html", "rh-original rhino-split markers cloud split marker-note split-help", "#rhino-demo"],
+        ["dreamfold.html", "dream dream-architecture dream-demo paths folding-snapshot iter play stage steps fold-note"],
+        ["voxpocket.html", "voxpocket spin3 protein3d run3 voxpocket-demo voxel-demo vp-original pocket-results", "#spin3"],
+      ];
+      function followResearchBookmark() {
+        const id = location.hash.slice(1);
+        if (!id) return;
+        const match = oldSections.find(([, ids]) => ids.split(' ').includes(id));
+        if (!match) return;
+        const isTitle = ['rhino', 'dream', 'voxpocket'].includes(id);
+        const target = match[2] || location.hash;
+        location.replace(match[0] + location.search + (isTitle ? '' : target));
+      }
+      followResearchBookmark();
+      window.addEventListener('hashchange', followResearchBookmark);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+          <nav class="greedy-nav" id="site-nav" aria-label="Main">
+            <div class="masthead__menu-item masthead__menu-item--lg"><a href="index.html">Eddie Cavallin</a></div>
+            <ul class="visible-links" id="sections">
+                <li class="masthead__menu-item"><a href="publications.html">Publications</a></li>
+                <li class="masthead__menu-item"><a href="research.html" aria-current="page">Research</a></li>
+                <li class="masthead__menu-item"><a href="about.html">Personal</a></li>
+                <li class="masthead__menu-item"><a href="cv.html">CV</a></li>
+            </ul>
+            <div id="theme-toggle" role="group" aria-label="Color theme">
+              <button type="button" data-mode="light" aria-label="Light mode" title="Light mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              </button>
+              <button type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.4 14.4A9 9 0 0 1 9.6 3.6a8.8 8.8 0 1 0 10.8 10.8Z" />
+                </svg>
+              </button>
+            </div>
+            <button class="greedy-nav__toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+              <img class="icon bars" src="assets/icons/bars.svg" width="20" height="20" alt="" />
+              <img class="icon close-menu" src="assets/icons/xmark.svg" width="20" height="20" alt="" />
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <div id="main">
+      <aside class="sidebar sticky" aria-label="Profile">
+        <div class="profile">
+          <div class="author__avatar">
+            <a href="portrait.jpg"><img src="portrait.jpg" width="175" height="175" alt="Eddie Cavallin in Paris" fetchpriority="high" /></a>
+          </div>
+          <div class="author__content">
+            <h2 class="author__name">Eddie Cavallin</h2>
+            <p class="author__bio">Postbaccalaureate researcher<br /><span class="department">Department of Computer Science</span><span class="college">Yale University</span></p>
+          </div>
+          <div class="author__urls-wrapper">
+            <button type="button" aria-controls="contacts" aria-expanded="false">Contact</button>
+            <ul class="author__urls social-icons" id="contacts">
+              <li><img class="icon" src="assets/icons/building-columns.svg" alt="" />Yale University</li>
+              <li><a href="mailto:eddie.cavallin@yale.edu"><img class="icon" src="assets/icons/envelope.svg" alt="" />Email</a></li>
+              <li><a href="https://github.com/ecav22"><img class="icon" src="assets/icons/github.svg" alt="" />GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/eddiecavallin"><img class="icon" src="assets/icons/linkedin.svg" alt="" />LinkedIn</a></li>
+              <li><a href="cv.html"><img class="icon" src="assets/icons/file-pdf.svg" alt="" />CV</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main class="page" id="content" tabindex="-1">
+        <div class="page__inner-wrap">
+          <h1 class="page__title">Research</h1>
+          <div class="page__content">
+            <nav class="research-list" aria-label="Research projects">
+              <a class="research-entry" href="rhinonet.html">
+                <span class="thumbnail" aria-hidden="true">
+                  <span class="alternate">
+                    <svg viewBox="0 0 346 346" aria-hidden="true">
+                      <svg y="0" width="346" height="172" viewBox="1186 486 340 174">
+                        <image href="rhino.png" width="2152" height="726" />
+                      </svg>
+                      <svg y="174" width="346" height="172" viewBox="1665 486 340 174">
+                        <image href="rhino.png" width="2152" height="726" />
+                      </svg>
+                    </svg>
+                  </span>
+                  <svg viewBox="0 0 346 346" aria-hidden="true">
+                    <svg y="0" width="346" height="172" viewBox="1186 130 340 174">
+                      <image href="rhino.png" width="2152" height="726" />
+                    </svg>
+                    <svg y="174" width="346" height="172" viewBox="1665 130 340 174">
+                      <image href="rhino.png" width="2152" height="726" />
+                    </svg>
+                  </svg>
+                </span>
+                <span class="research-copy">
+                  <strong>RhinoNet</strong>
+                  <span>Embedding and generating high-dimensional point clouds</span>
+                </span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="research-entry" href="dreamfold.html">
+                <span class="thumbnail" aria-hidden="true">
+                  <span class="alternate">
+                    <svg viewBox="701 644 233 203" aria-hidden="true">
+                      <image href="dream.jpg" width="2082" height="2168" />
+                    </svg>
+                  </span>
+                  <svg viewBox="1027 782 182 196" aria-hidden="true">
+                    <image href="dream.jpg" width="2082" height="2168" />
+                  </svg>
+                </span>
+                <span class="research-copy">
+                  <strong>DreamFold</strong>
+                  <span>Simulating protein folding pathways with a world model</span>
+                </span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="research-entry" href="voxpocket.html">
+                <span class="thumbnail" aria-hidden="true">
+                  <span class="alternate">
+                    <img src="voxpocket-1zaj-detail.png" width="720" height="720" alt="" />
+                  </span>
+                  <img
+                    src="voxpocket-1zaj.png"
+                    width="720"
+                    height="720" alt=""
+                  />
+                </span>
+                <span class="research-copy">
+                  <strong>VoxPocket</strong>
+                  <span>Predicting protein binding pockets with voxel segmentation</span>
+                </span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="page__footer">
+      <footer>
+        <div class="page__footer-copyright">
+          © 2026 Eddie Cavallin. Adapted from
+          <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a>,
+          a fork of <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a>.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

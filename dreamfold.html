@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DreamFold | Eddie Cavallin</title>
+    <meta name="author" content="Eddie Cavallin" />
+    <meta name="description" content="Which paths can a protein take as it folds into its final structure?" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="site.js"></script>
+    <link rel="stylesheet" href="assets/academicpages/main.css" />
+    <link rel="stylesheet" href="stylesheet.css" />
+    <script src="trpcage.js" defer></script>
+    <script src="dreamfold.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+          <nav class="greedy-nav" id="site-nav" aria-label="Main">
+            <div class="masthead__menu-item masthead__menu-item--lg"><a href="index.html">Eddie Cavallin</a></div>
+            <ul class="visible-links" id="sections">
+                <li class="masthead__menu-item"><a href="publications.html">Publications</a></li>
+                <li class="masthead__menu-item"><a href="research.html" aria-current="location">Research</a></li>
+                <li class="masthead__menu-item"><a href="about.html">Personal</a></li>
+                <li class="masthead__menu-item"><a href="cv.html">CV</a></li>
+            </ul>
+            <div id="theme-toggle" role="group" aria-label="Color theme">
+              <button type="button" data-mode="light" aria-label="Light mode" title="Light mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              </button>
+              <button type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.4 14.4A9 9 0 0 1 9.6 3.6a8.8 8.8 0 1 0 10.8 10.8Z" />
+                </svg>
+              </button>
+            </div>
+            <button class="greedy-nav__toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+              <img class="icon bars" src="assets/icons/bars.svg" width="20" height="20" alt="" />
+              <img class="icon close-menu" src="assets/icons/xmark.svg" width="20" height="20" alt="" />
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <div id="main">
+      <aside class="sidebar sticky" aria-label="Profile">
+        <div class="profile">
+          <div class="author__avatar">
+            <a href="portrait.jpg"><img src="portrait.jpg" width="175" height="175" alt="Eddie Cavallin in Paris" fetchpriority="high" /></a>
+          </div>
+          <div class="author__content">
+            <h2 class="author__name">Eddie Cavallin</h2>
+            <p class="author__bio">Postbaccalaureate researcher<br /><span class="department">Department of Computer Science</span><span class="college">Yale University</span></p>
+          </div>
+          <div class="author__urls-wrapper">
+            <button type="button" aria-controls="contacts" aria-expanded="false">Contact</button>
+            <ul class="author__urls social-icons" id="contacts">
+              <li><img class="icon" src="assets/icons/building-columns.svg" alt="" />Yale University</li>
+              <li><a href="mailto:eddie.cavallin@yale.edu"><img class="icon" src="assets/icons/envelope.svg" alt="" />Email</a></li>
+              <li><a href="https://github.com/ecav22"><img class="icon" src="assets/icons/github.svg" alt="" />GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/eddiecavallin"><img class="icon" src="assets/icons/linkedin.svg" alt="" />LinkedIn</a></li>
+              <li><a href="cv.html"><img class="icon" src="assets/icons/file-pdf.svg" alt="" />CV</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main class="page" id="content" tabindex="-1">
+        <div class="page__inner-wrap">
+          <nav class="project-nav" aria-label="Research navigation">
+            <a href="research.html"><span aria-hidden="true">←</span> All research</a>
+          </nav>
+          <h1 class="page__title" id="dream">DreamFold</h1>
+          <div class="page__content">
+            <p class="paper-title">A World Model to efficiently generate protein folding pathways in the latent space</p>
+            <article class="study" aria-labelledby="dream">
+              <p class="citation">
+                Alan Ianeselli, Jewon Im,
+                <strong>Eddie Cavallin</strong>, Mark B. Gerstein
+                <br />
+                <em>Protein Science</em>, 35(11), 2026
+                <br />
+                <a href="https://doi.org/10.1002/pro.70794">paper</a>
+                /
+                <a href="https://github.com/alanianeselli/-DreamFold">GitHub</a>
+                /
+                <a href="https://doi.org/10.5281/zenodo.17369796">data</a>
+                /
+                <a href="#dream-architecture">architecture</a>
+                /
+                <a href="dream.jpg">folding pathways</a>
+                /
+                <a href="#dream-demo">interactive figure</a>
+              </p>
+              <p>
+                I began my research in the Gerstein Lab, where I coauthored DreamFold. For this
+                project, I simulated Langevin dynamics and changes in the dihedral angles of a
+                protein’s backbone. I wrote tools in Python to align pairs of protein structures
+                and measure the root mean square deviation (RMSD) between corresponding atoms.
+              </p>
+              <p>
+                DreamFold learns a latent representation of protein structures and the rotations
+                that take one structure to another. In this space, a world model predicts how a
+                rotation changes the protein’s conformation. An agent uses these predictions to
+                find a sequence of rotations that brings the protein closer to its folded structure.
+              </p>
+              <figure id="dream-architecture">
+                <a href="dreamfold-architecture.jpg" title="Open the full-size DreamFold architecture">
+                  <img src="dreamfold-architecture.jpg" width="2084" height="1390"
+                       alt="DreamFold architecture, Figure 1. Separate autoencoders represent protein structures and rotations. The world model predicts the next structure, and the controller selects rotations that guide folding." />
+                </a>
+              </figure>
+              <p>
+                TrpCage is a small protein that followed two distinct folding pathways in our
+                simulations. In some trajectories, a stretch of the chain formed an α‑helix while
+                the rest of the protein was still extended. In others, the chain collapsed into a
+                compact shape before the helix formed.
+              </p>
+              <figure class="experiment" id="dream-demo" aria-label="TrpCage folding paths">
+                <a class="still" href="dream.jpg">
+                  <img
+                    src="dream.jpg"
+                    width="2082"
+                    height="2168"
+                    alt="Folding pathways for four proteins, including both TrpCage routes in the second row"
+                  />
+                </a>
+                <div class="plot">
+                  <div class="tabs" id="paths" role="group" aria-label="TrpCage folding pathway">
+                    <button aria-pressed="true">Path I · 48%</button>
+                    <button aria-pressed="false">Path II · 52%</button>
+                  </div>
+                  <canvas
+                    id="folding-snapshot"
+                    width="800"
+                    height="504"
+                    role="img"
+                    aria-label="TrpCage backbone, Path I"
+                    aria-describedby="fold-note"
+                  ></canvas>
+                  <div class="line playback">
+                    <output id="iter" for="stage" aria-live="off">Frame 14 / 30</output>
+                    <button id="play" class="play-button" type="button" aria-controls="folding-snapshot">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path class="play-icon" d="M5 4.3a1.4 1.4 0 0 1 2.1-1.2l14 7.7a1.4 1.4 0 0 1 0 2.4l-14 7.7A1.4 1.4 0 0 1 5 19.7Z" />
+                        <path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z" />
+                      </svg>
+                      <span>Play</span>
+                    </button>
+                  </div>
+                  <input
+                    type="range"
+                    id="stage"
+                    min="0"
+                    max="30"
+                    step="0.01"
+                    value="14"
+                    aria-label="TrpCage trajectory frame"
+                  />
+                  <div class="line" id="steps" aria-hidden="true">
+                    <span>0</span>
+                    <span>10</span>
+                    <span>20</span>
+                    <span>30</span>
+                  </div>
+                </div>
+                <figcaption>
+                  <strong>TrpCage, 20 amino acids</strong>
+                  <p id="fold-note" aria-live="polite">
+                    On Path I, the chain collapses into a compact shape before the purple segment forms an α‑helix.
+                  </p>
+                  Switch paths to compare the same frame in two
+                  <a href="https://doi.org/10.5281/zenodo.17369797">DreamFold trajectories</a>.
+                  The animation interpolates between saved frames.
+                </figcaption>
+              </figure>
+              <div class="comparison">
+                <div>
+                  <table>
+                    <caption>Share of simulated folding paths</caption>
+                    <tbody>
+                      <tr>
+                        <th scope="row">TrpCage</th>
+                        <td>
+                          <div class="share" style="--share: 48%">
+                            <span>
+                              <span class="sr-only">Path I</span>
+                              48%
+                            </span>
+                            <i aria-hidden="true"></i>
+                            <span>
+                              <span class="sr-only">Path II</span>
+                              52%
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Fip35</th>
+                        <td>
+                          <div class="share" style="--share: 94%">
+                            <span>
+                              <span class="sr-only">Path I</span>
+                              94%
+                            </span>
+                            <i aria-hidden="true"></i>
+                            <span>
+                              <span class="sr-only">Path II</span>
+                              6%
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Protein G</th>
+                        <td>
+                          <div class="share" style="--share: 88%">
+                            <span>
+                              <span class="sr-only">Path I</span>
+                              88%
+                            </span>
+                            <i aria-hidden="true"></i>
+                            <span>
+                              <span class="sr-only">Path II</span>
+                              12%
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="key">
+                    <span>Path I</span>
+                    <span>Path II</span>
+                  </div>
+                </div>
+                <p>
+                  In <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/pro.70794">our simulations</a>,
+                  TrpCage was almost equally likely to collapse first (Path I) or form the helix
+                  first (Path II). For Fip35 and protein G, the pathways differ in which of two
+                  hairpins forms first. Both proteins favored Path I.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="page__footer">
+      <footer>
+        <div class="page__footer-copyright">
+          © 2026 Eddie Cavallin. Adapted from
+          <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a>,
+          a fork of <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a>.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

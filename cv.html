@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV | Eddie Cavallin</title>
+    <meta name="author" content="Eddie Cavallin" />
+    <meta name="description" content="Read or download Eddie Cavallin’s curriculum vitae." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="site.js"></script>
+    <link rel="stylesheet" href="assets/academicpages/main.css" />
+    <link rel="stylesheet" href="stylesheet.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead__inner-wrap">
+        <div class="masthead__menu">
+          <nav class="greedy-nav" id="site-nav" aria-label="Main">
+            <div class="masthead__menu-item masthead__menu-item--lg"><a href="index.html">Eddie Cavallin</a></div>
+            <ul class="visible-links" id="sections">
+                <li class="masthead__menu-item"><a href="publications.html">Publications</a></li>
+                <li class="masthead__menu-item"><a href="research.html">Research</a></li>
+                <li class="masthead__menu-item"><a href="about.html">Personal</a></li>
+                <li class="masthead__menu-item"><a href="cv.html" aria-current="page">CV</a></li>
+            </ul>
+            <div id="theme-toggle" role="group" aria-label="Color theme">
+              <button type="button" data-mode="light" aria-label="Light mode" title="Light mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              </button>
+              <button type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.4 14.4A9 9 0 0 1 9.6 3.6a8.8 8.8 0 1 0 10.8 10.8Z" />
+                </svg>
+              </button>
+            </div>
+            <button class="greedy-nav__toggle" type="button" aria-controls="sections" aria-expanded="false" aria-label="Navigation menu">
+              <img class="icon bars" src="assets/icons/bars.svg" width="20" height="20" alt="" />
+              <img class="icon close-menu" src="assets/icons/xmark.svg" width="20" height="20" alt="" />
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <div id="main">
+      <aside class="sidebar sticky" aria-label="Profile">
+        <div class="profile">
+          <div class="author__avatar">
+            <a href="portrait.jpg"><img src="portrait.jpg" width="175" height="175" alt="Eddie Cavallin in Paris" fetchpriority="high" /></a>
+          </div>
+          <div class="author__content">
+            <h2 class="author__name">Eddie Cavallin</h2>
+            <p class="author__bio">Postbaccalaureate researcher<br /><span class="department">Department of Computer Science</span><span class="college">Yale University</span></p>
+          </div>
+          <div class="author__urls-wrapper">
+            <button type="button" aria-controls="contacts" aria-expanded="false">Contact</button>
+            <ul class="author__urls social-icons" id="contacts">
+              <li><img class="icon" src="assets/icons/building-columns.svg" alt="" />Yale University</li>
+              <li><a href="mailto:eddie.cavallin@yale.edu"><img class="icon" src="assets/icons/envelope.svg" alt="" />Email</a></li>
+              <li><a href="https://github.com/ecav22"><img class="icon" src="assets/icons/github.svg" alt="" />GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/eddiecavallin"><img class="icon" src="assets/icons/linkedin.svg" alt="" />LinkedIn</a></li>
+              <li><a href="cv.html"><img class="icon" src="assets/icons/file-pdf.svg" alt="" />CV</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      <main class="page cv-page" id="content" tabindex="-1">
+        <div class="page__inner-wrap">
+          <div class="cv-heading">
+            <h1 class="page__title">Curriculum vitae</h1>
+            <div class="cv-actions">
+              <a href="Eddie-Cavallin-CV.pdf" target="_blank" rel="noopener">
+                Open PDF<span class="sr-only"> in a new tab</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M6 3H2v11h11v-4" /></svg>
+              </a>
+              <a href="Eddie-Cavallin-CV.pdf" download>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9m-4-4 4 4 4-4M2 11v3h12v-3" /></svg>
+                Download<span class="sr-only"> CV as a PDF</span>
+              </a>
+            </div>
+          </div>
+          <script>
+            // In local previews the file is already on disk and browsers can ignore download.
+            if (location.protocol === 'file:') document.querySelector('.cv-actions [download]').remove();
+          </script>
+          <object class="cv-viewer" data="Eddie-Cavallin-CV.pdf#view=FitH" type="application/pdf"
+                  aria-label="Eddie Cavallin’s curriculum vitae" title="Eddie Cavallin’s curriculum vitae">
+            <p>This browser can’t display the embedded document. <a href="Eddie-Cavallin-CV.pdf">Open the CV as a PDF</a>.</p>
+          </object>
+        </div>
+      </main>
+    </div>
+    <div class="page__footer">
+      <footer>
+        <div class="page__footer-copyright">
+          © 2026 Eddie Cavallin. Adapted from
+          <a href="https://github.com/academicpages/academicpages.github.io">Academic Pages</a>,
+          a fork of <a href="https://mmistakes.github.io/minimal-mistakes/">Minimal Mistakes</a>.
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
