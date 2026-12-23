@@ -16,6 +16,7 @@ COLLECTION = "https://api.discogs.com/users/ecav22/collection/folders/0/releases
 FILES = (
     "index.html", "publications.html", "about.html", "research.html", "cv.html",
     "rhinonet.html", "dreamfold.html", "voxpocket.html",
+    "favicon.ico", "favicon.svg",
     "stylesheet.css", "site.js", "rhinonet-architecture.svg", "trpcage.js", "dreamfold.js",
     "cultures.js", "phenoscape.js", "aldolase.js", "rotate.js",
     "shelf.js", "Eddie-Cavallin-CV.pdf", "portrait.jpg", "rhino.png", "dream.jpg",
