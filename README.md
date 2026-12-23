@@ -38,7 +38,7 @@ For a common coordinate system across stops, the cell plots use a joint two-dime
 
 ## DreamFold figures
 
-`dreamfold-architecture.jpg` is the full-resolution Figure 1 from the [DreamFold paper](https://doi.org/10.1002/pro.70794). Click the diagram to see it at full size. The animation opens with a preview of Path I and plays from frame 0.
+`dreamfold-architecture.jpg` is the full-resolution Figure 1 from the [DreamFold paper](https://doi.org/10.1002/pro.70794). Click the diagram to see it at full size. The animation opens with a preview of Path I and plays from frame 0. The browser tab icon uses the same TrpCage backbone as the preview (Path I, frame 14), with thicker lines for legibility at small sizes.
 
 The two TrpCage examples use models 0 through 30 from `inference_trajectories/trpcage/27.pdb` (Path I, collapse first) and `4.pdb` (Path II, helix first) in the [DreamFold data archive](https://doi.org/10.5281/zenodo.17369797) by Alan Ianeselli, Jewon Im, Eddie Cavallin and Mark B. Gerstein (2025). Both files continue through model 50. These examples illustrate the order of events reported in the [paper](https://doi.org/10.1002/pro.70794), which is also the source of the percentages. The original published figure is linked separately.
 
