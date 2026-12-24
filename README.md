@@ -24,7 +24,7 @@ Press **⌘S** to save. Double-click `index.html` in Finder to preview the site,
 
 ## RhinoNet figures
 
-`rhinonet-architecture.svg` is a vector export of the paper’s architecture diagram (`main_architecture_only.pdf`). The image links to the full-size SVG. The home and research page thumbnails still use `rhino.png`.
+`rhinonet-architecture.svg` is a vector export of the paper’s architecture diagram (`main_architecture_only.pdf`). The architecture figure opens in the site’s image viewer. Use the magnifier or click the image to zoom. Close the viewer with ×, Escape, or a click outside the image. Without JavaScript the link opens the original SVG. The home and research page thumbnails still use `rhino.png`.
 
 The interactive figure follows the patient 21 example in [Figures 6 and A4 of the RhinoNet preprint](https://arxiv.org/html/2610.23898v1). The control and 5-FU endpoints are measured cultures in the decoder training set. The three intermediate cultures were withheld from decoder training. A and C are two replicates of the SN-38 condition. Play moves the orange dot between these samples. The fades compare populations and do not imply elapsed biological time or a correspondence between cells.
 
@@ -38,7 +38,7 @@ For a common coordinate system across stops, the cell plots use a joint two-dime
 
 ## DreamFold figures
 
-`dreamfold-architecture.jpg` is the full-resolution Figure 1 from the [DreamFold paper](https://doi.org/10.1002/pro.70794). Click the diagram to see it at full size. The animation opens with a preview of Path I and plays from frame 0. The browser tab icon uses the same TrpCage backbone as the preview (Path I, frame 14), with thicker lines for legibility at small sizes.
+`dreamfold-architecture.jpg` is the full-resolution Figure 1 from the [DreamFold paper](https://doi.org/10.1002/pro.70794). The diagram and folding pathways link open in the same image viewer. The animation opens with a preview of Path I and plays from frame 0. The browser tab icon uses the same TrpCage backbone as the preview (Path I, frame 14), with thicker lines for legibility at small sizes.
 
 The two TrpCage examples use models 0 through 30 from `inference_trajectories/trpcage/27.pdb` (Path I, collapse first) and `4.pdb` (Path II, helix first) in the [DreamFold data archive](https://doi.org/10.5281/zenodo.17369797) by Alan Ianeselli, Jewon Im, Eddie Cavallin and Mark B. Gerstein (2025). Both files continue through model 50. These examples illustrate the order of events reported in the [paper](https://doi.org/10.1002/pro.70794), which is also the source of the percentages. The original published figure is linked separately.
 
